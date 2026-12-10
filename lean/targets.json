@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-094118-A864-BalaA337389AllColumnDiagonal",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that a normalized pair exists for every natural number $k$, and that for every such pair $d,A$ and every natural number $n$ (including $0$),\n$$[x^n]A(x)=[x^n]\\left(\\frac{(1+(k-2)x+x^2)(1+x)^2}{(1-x)^2}\\right)^n.$$\nHere $[x^n]$ denotes extraction of the coefficient of $x^n$. Thus the proposed diagonal coefficient formula gives every entry of every column of the array.",
+          "title": "Bala’s diagonal coefficient conjecture for all columns of OEIS A337389",
+          "value": "The identity expresses a nested-radical column generating series through diagonal coefficients of powers of a single rational series, uniformly in the column index."
+        },
+        "zh": {
+          "statement": "证明对于每个自然数 $k$，均存在上述归一化级数对，并且对任意这样的级数对 $d,A$ 以及每个自然数 $n$（包括 $0$），都有\n$$[x^n]A(x)=[x^n]\\left(\\frac{(1+(k-2)x+x^2)(1+x)^2}{(1-x)^2}\\right)^n.$$\n这里 $[x^n]$ 表示提取 $x^n$ 的系数。因此，所猜想的对角系数公式给出该数表每一列的所有项。",
+          "title": "Bala 关于 OEIS A337389 全部列的对角系数猜想",
+          "value": "这一恒等式将嵌套根式给出的各列生成级数表示为同一个有理级数的幂的对角系数，并对所有列号统一成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A337389, revision #40, NAME (the defining nested radical and indices), and the final FORMULA entry, “Conjecture: the k-th column entries, k >= 0,” signed Peter Bala, May 03 2022.",
+        "path": "README.md",
+        "prior_credit": "Seiichi Manyama entered A337389 on August 25, 2020. Peter Bala stated the conjecture on May 3, 2022, noting that columns k = 0 and k = 4 were already known. The cited TrureTuring theorem at fixed commit 1161e97e2525bf5f234321685d4420c8c52f30a4 establishes normalized-column existence and the diagonal equality for every natural column and degree.",
+        "revision": "98aa79e2c07bfe4b2eebf2670c9ba72d13a7daa6",
+        "sha256": "c4a6ac1cdcb37cb73d894f7ebff2fb3f78d850e49fd869a219989aa5cd5ed3af"
+      },
+      "state": "preparing",
+      "target_digest": "6e4511b4cf77d30a606f8b4102b3d55794a5116ff5826da44246ea838d7df7b7"
+    }
+  }
 }
