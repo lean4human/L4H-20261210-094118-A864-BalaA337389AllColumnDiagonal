@@ -24,6 +24,30 @@
           "value": "这一恒等式将嵌套根式给出的各列生成级数表示为同一个有理级数的幂的对角系数，并对所有列号统一成立。"
         }
       },
+      "review": {
+        "boundary_cases": "Column zero, column four and degree zero fall under the same quantifiers. The discriminant has constant coefficient one and both denominators are units for every column.",
+        "correspondence": {
+          "conclusion": "For every column a normalized pair exists, and for every normalized pair and natural degree the outer series coefficient equals the corresponding coefficient of the specified power of the diagonal factor.",
+          "correspondence": "The array entry is the degree coefficient of the normalized outer series. The same degree is both the exponent of the whole rational factor and the index used to extract its coefficient.",
+          "definitions": "The NAME field defines the column by a nested square root. The discriminant, the two normalized square equations, and both unit denominators agree with the formal series definitions in the target.",
+          "hypotheses": "Both indices are natural numbers including zero. The two root series have rational coefficients and constant coefficient one, and their squares are the two specified radicands.",
+          "reviewer": "site-review-JIYEy_gS7NGvRHvjB4jJbZ1nx80JCX5O3lE3dYoYABI",
+          "scope": "The statement includes all natural columns and degrees and includes the two cases Bala records as known. The complete OEIS entry contains one conjecture with this scope.",
+          "source_statement": "Peter Bala’s signed final FORMULA entry of OEIS A337389 proposes the diagonal coefficient expression for each entry in every nonnegative integer column of Seiichi Manyama’s array."
+        },
+        "dependencies": "The frozen target uses Mathlib rational formal power series operations. The citation proof invokes the fixed Trureturing theorem with the same definitions and the same positive proposition.",
+        "domains": "The columns and degrees are natural numbers. All series are formal power series over the rational numbers, and subtraction in the factors takes place after casting the column index to the rationals.",
+        "evidence": {
+          "audit_sha256": "0b78836f4a677531d213b9b17193d92d53f2c5be4000634dfb94b528676323fb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bb689cf09f8a05df491cd0bf4a67ef6394a571c48f5620bf941ccd4847dbe837"
+        },
+        "nonvacuity": "The target requires a normalized pair for every column independently of the coefficient implication. The fixed theorem constructs a pair and covers every other pair through uniqueness.",
+        "preparer": "site-publication-98aa79e2c07bfe4b2eebf2670c9ba72d13a7daa6",
+        "reviewer": "site-review-JIYEy_gS7NGvRHvjB4jJbZ1nx80JCX5O3lE3dYoYABI",
+        "source_sha256": "c4a6ac1cdcb37cb73d894f7ebff2fb3f78d850e49fd869a219989aa5cd5ed3af",
+        "target_digest": "6e4511b4cf77d30a606f8b4102b3d55794a5116ff5826da44246ea838d7df7b7"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "98aa79e2c07bfe4b2eebf2670c9ba72d13a7daa6",
         "sha256": "c4a6ac1cdcb37cb73d894f7ebff2fb3f78d850e49fd869a219989aa5cd5ed3af"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6e4511b4cf77d30a606f8b4102b3d55794a5116ff5826da44246ea838d7df7b7"
     }
   }
