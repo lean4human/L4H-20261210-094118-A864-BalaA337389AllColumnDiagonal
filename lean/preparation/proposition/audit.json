@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Column zero uses the rational difference negative four. Column four has a vanishing quadratic term, and both discriminants retain constant coefficient one.",
+      "clause": "column-discriminant",
+      "conclusion": "The polynomial in the manuscript equals the expression under the inner radical in the OEIS NAME field and the body of the Lean definition.",
+      "definitions": "The linear term is the product of negative two, the sum of the column index and four, and the series variable. The quadratic term is the square of the product of the column index minus four and the variable.",
+      "dependencies": "The coefficient embedding C and the series variable X realize the rational polynomial in the Mathlib power series ring.",
+      "hypotheses": "All formal series have rational coefficients. Lean explicitly casts the index to the rationals before either addition or subtraction.",
+      "nonvacuity": "The polynomial is defined for every natural index and has constant coefficient one throughout that domain.",
+      "quantifiers": "One discriminant is assigned to each natural column index, with no positivity hypothesis.",
+      "scope_and_credit": "The discriminant comes from the definition of Seiichi Manyama’s array in the OEIS NAME field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the inner discriminant has constant coefficient one and the outer radicand has constant coefficient two divided by two.",
+      "clause": "normalized-column",
+      "conclusion": "The four conjuncts encode both normalized radicals, and the degree coefficient of the outer series is the array entry in the manuscript.",
+      "definitions": "The inner series squares to the discriminant. The outer series squares to the quotient of one plus the rational linear term plus the inner series by twice the discriminant.",
+      "dependencies": "The predicate uses the discriminant, constant coefficients and the formal inverse of twice the discriminant.",
+      "hypotheses": "Each series has constant coefficient one. These conditions select the expansions about zero used for the two source radicals.",
+      "nonvacuity": "The target explicitly requires a normalized pair for each column. Each normalized root is unique because the sum of two candidate roots has constant coefficient two and is a unit.",
+      "quantifiers": "For a fixed natural column the predicate ranges over two rational power series, and the main claim applies to all pairs satisfying it.",
+      "scope_and_credit": "The nested radical is the array definition in the OEIS NAME field. Bala proposed the separate coefficient identity in the final FORMULA entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same unit calculation applies at column zero and column four, even when scalar coefficients elsewhere in the formulas vanish.",
+      "clause": "formal-inverses",
+      "conclusion": "Multiplication by each inverse in the target is the corresponding division in the manuscript and the two source expressions.",
+      "definitions": "The outer root uses the inverse of twice the discriminant. The diagonal factor uses the inverse of the square of one minus the series variable.",
+      "dependencies": "The formal series inverse and rational constant-series embedding are the Mathlib operations represented by the manuscript fractions.",
+      "hypotheses": "The rational coefficient field makes two a unit. The discriminant and one minus the series variable each have constant coefficient one.",
+      "nonvacuity": "The two constant coefficients are two and one respectively, so both inverse operations implement division by units for all columns.",
+      "quantifiers": "Both denominators have nonzero constant coefficients for every natural column index, and the inverse is a series expanded about zero.",
+      "scope_and_credit": "Manyama’s NAME field supplies the outer denominator, and Bala’s FORMULA entry supplies the denominator in the diagonal factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At column zero and column four the existence demand is identical to the demand at every other natural index.",
+      "clause": "column-existence",
+      "conclusion": "The Lean existential conjunct supplies the series used in the OEIS column definition and makes the interpretation of the coefficient statement explicit.",
+      "definitions": "The witness pair consists of the inner root and the outer column series, each selected by its constant term and square equation.",
+      "dependencies": "The existential conjunct uses the full normalized-column predicate. The fixed upstream result supplies a witness for each column.",
+      "hypotheses": "The existential conjunct has no assumption beyond the natural column index and requires the entire normalized-column predicate.",
+      "nonvacuity": "Existence is a separate conjunct, so the subsequent implication about all normalized pairs cannot establish the claim vacuously.",
+      "quantifiers": "Each natural column index has its own existentially quantified pair of rational power series.",
+      "scope_and_credit": "The original nested radical specifies an actual column series. The existence clause records that implicit requirement of the source definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the normalized outer series and the zeroth power both have constant coefficient one. The universal column quantifier includes columns zero and four, which Bala records as known.",
+      "clause": "diagonal-coefficients",
+      "conclusion": "The coefficient of the outer series at the chosen degree equals the coefficient at that same degree in the corresponding power of the rational series.",
+      "definitions": "The Lean diagonal factor has the numerator product and squared denominator of the OEIS formula. The entire factor is raised to the degree before coefficient extraction.",
+      "dependencies": "The conclusion depends on the normalized column, the diagonal factor and coefficient extraction in the rational power series ring.",
+      "hypotheses": "The only antecedent on the two series is the normalized-column predicate. The column index and degree both range over the natural numbers.",
+      "nonvacuity": "For every column the separate existential conjunct supplies a pair, making the coefficient implication applicable to its source column series.",
+      "quantifiers": "After the universal natural column quantifier, every normalized pair and every natural degree are universally quantified.",
+      "scope_and_credit": "Peter Bala signed the full natural-column conjecture on May 3, 2022. The fixed Trureturing result proves it in the stated direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bb689cf09f8a05df491cd0bf4a67ef6394a571c48f5620bf941ccd4847dbe837",
+  "repository": "lean4human/L4H-20261210-094118-A864-BalaA337389AllColumnDiagonal",
+  "reviewer_operation": "site-review-JIYEy_gS7NGvRHvjB4jJbZ1nx80JCX5O3lE3dYoYABI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The NAME field gives the array, both natural indices, and the nested radical. Bala’s final FORMULA entry covers every nonnegative column and every entry within it. The frozen statement preserves both rational expressions, both root normalizations, the existence of the source column, and equality for every normalized pair and all degrees. Bala’s known columns zero and four remain in scope. The equivalent series formulation keeps the original conjecture and its attribution intact.",
+  "source_digest": "c4a6ac1cdcb37cb73d894f7ebff2fb3f78d850e49fd869a219989aa5cd5ed3af",
+  "target_id": "proposition"
+}
