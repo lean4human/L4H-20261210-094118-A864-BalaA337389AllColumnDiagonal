@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in the ring $\\mathbb{Q}[[x]]$ of formal power series with rational coefficients. For each $k\\in\\mathbb{N}$, with $0$ included, put\n$$\\Delta_k(x)=1-2(k+4)x+((k-4)x)^2.$$",
+      "id": "column-discriminant",
+      "lean_fragment": "noncomputable def BalaA337389Target.delta (k : ℕ) : PowerSeries ℚ :=\n  1 - C (2 * ((k : ℚ) + 4)) * X + (C ((k : ℚ) - 4) * X) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The source array $T(n,k)$ has column generating series\n$$A_k(x)=\\sqrt{\\frac{1+(k-4)x+\\sqrt{\\Delta_k(x)}}{2\\Delta_k(x)}},\\qquad T(n,k)=[x^n]A_k(x).$$\nBoth square roots are taken with value $1$ at $x=0$. Equivalently, a normalized pair $d,A\\in\\mathbb{Q}[[x]]$ for column $k$ satisfies\n$$d(0)=1,\\quad d^2=\\Delta_k,\\quad A(0)=1,\\quad A^2=\\frac{1+(k-4)x+d}{2\\Delta_k}.$$",
+      "id": "normalized-column",
+      "lean_fragment": "def BalaA337389Target.IsColumn (k : ℕ) (d A : PowerSeries ℚ) : Prop :=\n  constantCoeff d = 1 ∧ d ^ 2 = BalaA337389Target.delta k ∧\n    constantCoeff A = 1 ∧\n      A ^ 2 = (1 + C ((k : ℚ) - 4) * X + d) * (2 * BalaA337389Target.delta k)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The denominators $2\\Delta_k(x)$ and $(1-x)^2$ are invertible as formal series. All arithmetic in the formulas is over $\\mathbb{Q}$, including the differences $k-4$ and $k-2$.",
+      "id": "formal-inverses",
+      "lean_fragment": "def BalaA337389Target.IsColumn (k : ℕ) (d A : PowerSeries ℚ) : Prop :=\n  constantCoeff d = 1 ∧ d ^ 2 = BalaA337389Target.delta k ∧\n    constantCoeff A = 1 ∧\n      A ^ 2 = (1 + C ((k : ℚ) - 4) * X + d) * (2 * BalaA337389Target.delta k)⁻¹\n\nnoncomputable def BalaA337389Target.phi (k : ℕ) : PowerSeries ℚ :=\n  (1 + C ((k : ℚ) - 2) * X + X ^ 2) * (1 + X) ^ 2 * ((1 - X) ^ 2)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that a normalized pair exists for every natural number $k$",
+      "id": "column-existence",
+      "lean_fragment": "(∃ (d : PowerSeries ℚ) (A : PowerSeries ℚ), BalaA337389Target.IsColumn k d A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that for every such pair $d,A$ and every natural number $n$ (including $0$),\n$$[x^n]A(x)=[x^n]\\left(\\frac{(1+(k-2)x+x^2)(1+x)^2}{(1-x)^2}\\right)^n.$$\nHere $[x^n]$ denotes extraction of the coefficient of $x^n$. Thus the proposed diagonal coefficient formula gives every entry of every column of the array.",
+      "id": "diagonal-coefficients",
+      "lean_fragment": "noncomputable def BalaA337389Target.phi (k : ℕ) : PowerSeries ℚ :=\n  (1 + C ((k : ℚ) - 2) * X + X ^ 2) * (1 + X) ^ 2 * ((1 - X) ^ 2)⁻¹\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ),\n    (∃ (d : PowerSeries ℚ) (A : PowerSeries ℚ), BalaA337389Target.IsColumn k d A) ∧\n      ∀ (d : PowerSeries ℚ) (A : PowerSeries ℚ), BalaA337389Target.IsColumn k d A →\n        ∀ (n : ℕ), coeff n A = coeff n (BalaA337389Target.phi k ^ n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-98aa79e2c07bfe4b2eebf2670c9ba72d13a7daa6",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement requires normalized roots to exist for every natural column and compares the coefficients for every normalized pair in every natural degree, including degree zero.",
+      "credit": "Seiichi Manyama entered the array in the Online Encyclopedia of Integer Sequences. Peter Bala proposed the identity on May 3, 2022, and recorded that columns zero and four were already known. Trureturing supplies the formal proof for all natural columns and degrees.",
+      "motivation": "The conjecture expresses each column entry as a coefficient of a power of a rational series that depends on the column. The exponent and the extracted degree are both the row index.",
+      "statement": "Prove that a normalized pair exists for every natural number $k$, and that for every such pair $d,A$ and every natural number $n$ (including $0$),\n$$[x^n]A(x)=[x^n]\\left(\\frac{(1+(k-2)x+x^2)(1+x)^2}{(1-x)^2}\\right)^n.$$\nHere $[x^n]$ denotes extraction of the coefficient of $x^n$. Thus the proposed diagonal coefficient formula gives every entry of every column of the array.",
+      "title": "Bala’s diagonal coefficient conjecture for all columns of OEIS A337389"
+    },
+    "zh": {
+      "contribution": "形式命题要求每个自然数列号都存在归一化的内外平方根，并对任意满足归一化条件的级数对和每个自然数次数断言系数相等，其中包括零次。",
+      "credit": "Seiichi Manyama 在整数数列在线百科全书中登记了这个数表。Peter Bala 于 2022 年 5 月 3 日提出恒等式，并注明第零列和第四列当时已知。Trureturing 给出了覆盖全部自然数列号和次数的形式证明。",
+      "motivation": "原数表用嵌套平方根定义各列的生成级数。猜想为每一列指定一个依赖该列列号的有理级数，并从它的逐次幂中提取对角系数来描述该列。",
+      "statement": "证明对于每个自然数 $k$，均存在上述归一化级数对，并且对任意这样的级数对 $d,A$ 以及每个自然数 $n$（包括 $0$），都有\n$$[x^n]A(x)=[x^n]\\left(\\frac{(1+(k-2)x+x^2)(1+x)^2}{(1-x)^2}\\right)^n.$$\n这里 $[x^n]$ 表示提取 $x^n$ 的系数。因此，所猜想的对角系数公式给出该数表每一列的所有项。",
+      "title": "Bala 关于 OEIS A337389 全部列的对角系数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094118-A864-BalaA337389AllColumnDiagonal",
+  "review_scope": {
+    "boundary_cases": "Column zero, column four and degree zero fall under the same quantifiers. The discriminant has constant coefficient one and both denominators are units for every column.",
+    "correspondence": {
+      "conclusion": "For every column a normalized pair exists, and for every normalized pair and natural degree the outer series coefficient equals the corresponding coefficient of the specified power of the diagonal factor.",
+      "correspondence": "The array entry is the degree coefficient of the normalized outer series. The same degree is both the exponent of the whole rational factor and the index used to extract its coefficient.",
+      "definitions": "The NAME field defines the column by a nested square root. The discriminant, the two normalized square equations, and both unit denominators agree with the formal series definitions in the target.",
+      "hypotheses": "Both indices are natural numbers including zero. The two root series have rational coefficients and constant coefficient one, and their squares are the two specified radicands.",
+      "reviewer": "site-review-JIYEy_gS7NGvRHvjB4jJbZ1nx80JCX5O3lE3dYoYABI",
+      "scope": "The statement includes all natural columns and degrees and includes the two cases Bala records as known. The complete OEIS entry contains one conjecture with this scope.",
+      "source_statement": "Peter Bala’s signed final FORMULA entry of OEIS A337389 proposes the diagonal coefficient expression for each entry in every nonnegative integer column of Seiichi Manyama’s array."
+    },
+    "dependencies": "The frozen target uses Mathlib rational formal power series operations. The citation proof invokes the fixed Trureturing theorem with the same definitions and the same positive proposition.",
+    "domains": "The columns and degrees are natural numbers. All series are formal power series over the rational numbers, and subtraction in the factors takes place after casting the column index to the rationals.",
+    "nonvacuity": "The target requires a normalized pair for every column independently of the coefficient implication. The fixed theorem constructs a pair and covers every other pair through uniqueness.",
+    "preparer": "site-publication-98aa79e2c07bfe4b2eebf2670c9ba72d13a7daa6",
+    "reviewer": "site-review-JIYEy_gS7NGvRHvjB4jJbZ1nx80JCX5O3lE3dYoYABI",
+    "source_sha256": "c4a6ac1cdcb37cb73d894f7ebff2fb3f78d850e49fd869a219989aa5cd5ed3af",
+    "target_digest": "6e4511b4cf77d30a606f8b4102b3d55794a5116ff5826da44246ea838d7df7b7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A337389, revision #40, NAME (the defining nested radical and indices), and the final FORMULA entry, “Conjecture: the k-th column entries, k >= 0,” signed Peter Bala, May 03 2022.",
+    "path": "README.md",
+    "prior_credit": "Seiichi Manyama entered A337389 on August 25, 2020. Peter Bala stated the conjecture on May 3, 2022, noting that columns k = 0 and k = 4 were already known. The cited TrureTuring theorem at fixed commit 1161e97e2525bf5f234321685d4420c8c52f30a4 establishes normalized-column existence and the diagonal equality for every natural column and degree.",
+    "revision": "98aa79e2c07bfe4b2eebf2670c9ba72d13a7daa6",
+    "sha256": "c4a6ac1cdcb37cb73d894f7ebff2fb3f78d850e49fd869a219989aa5cd5ed3af"
+  },
+  "source_digest": "c4a6ac1cdcb37cb73d894f7ebff2fb3f78d850e49fd869a219989aa5cd5ed3af",
+  "sources": {
+    "README.md": {
+      "sha256": "c4a6ac1cdcb37cb73d894f7ebff2fb3f78d850e49fd869a219989aa5cd5ed3af"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen _root_.PowerSeries\n\nnoncomputable def BalaA337389Target.delta (k : ℕ) : PowerSeries ℚ :=\n  1 - C (2 * ((k : ℚ) + 4)) * X + (C ((k : ℚ) - 4) * X) ^ 2\n\ndef BalaA337389Target.IsColumn (k : ℕ) (d A : PowerSeries ℚ) : Prop :=\n  constantCoeff d = 1 ∧ d ^ 2 = BalaA337389Target.delta k ∧\n    constantCoeff A = 1 ∧\n      A ^ 2 = (1 + C ((k : ℚ) - 4) * X + d) * (2 * BalaA337389Target.delta k)⁻¹\n\nnoncomputable def BalaA337389Target.phi (k : ℕ) : PowerSeries ℚ :=\n  (1 + C ((k : ℚ) - 2) * X + X ^ 2) * (1 + X) ^ 2 * ((1 - X) ^ 2)⁻¹\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ),\n    (∃ (d : PowerSeries ℚ) (A : PowerSeries ℚ), BalaA337389Target.IsColumn k d A) ∧\n      ∀ (d : PowerSeries ℚ) (A : PowerSeries ℚ), BalaA337389Target.IsColumn k d A →\n        ∀ (n : ℕ), coeff n A = coeff n (BalaA337389Target.phi k ^ n)\n",
+    "state": "preparing",
+    "target_digest": "6e4511b4cf77d30a606f8b4102b3d55794a5116ff5826da44246ea838d7df7b7"
+  },
+  "target_id": "proposition"
+}
